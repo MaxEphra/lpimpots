@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>LP Import's | Produtos Importados</title>
+    <meta name="description" content="Confira os melhores produtos importados da LP Import's. Aproveite as ofertas exclusivas e compre pelo WhatsApp.">
+    <meta name="keywords" content="loja, importados, camisa, perfume, chinelo, whatsapp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* RESET E VARIÁVEIS - CORES LP IMPORTS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --azul: #003399;
+            --azul-escuro: #002266;
+            --vermelho: #E31837;
+            --vermelho-escuro: #B0102A;
+            --branco: #FFFFFF;
+            --cinza-claro: #F5F7FA;
+            --cinza-texto: #4A5568;
+            --borda: #E2E8F0;
+            --shadow: 0 10px 30px rgba(0,0,0,0.05);
+            --shadow-hover: 0 20px 40px rgba(0,0,0,0.1);
+            --radius: 20px;
+            --radius-sm: 12px;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--branco);
+            color: #1A202C;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+
+        /* BOTÃO WHATSAPP FLUTUANTE (VERMELHO) */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 20px;
+            background: var(--vermelho);
+            color: var(--branco);
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            box-shadow: 0 10px 25px rgba(227, 24, 55, 0.4);
+            z-index: 999;
+            transition: all 0.2s ease;
+            animation: pulse 2s infinite;
+        }
+        .whatsapp-float:hover {
+            background: var(--vermelho-escuro);
+            transform: scale(1.1);
+            box-shadow: 0 15px 35px rgba(227, 24, 55, 0.6);
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(227, 24, 55, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(227, 24, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(227, 24, 55, 0); }
+        }
+
+        /* HEADER */
+        header {
+            background: var(--branco);
+            border-bottom: 3px solid var(--vermelho);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 10px 0;
+        }
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--azul), var(--vermelho));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--cinza-claro);
+            color: var(--azul);
+            font-size: 1.3rem;
+            transition: 0.3s;
+        }
+        .social-links a:hover {
+            background: var(--azul);
+            color: var(--branco);
+            transform: translateY(-3px);
+        }
+        .social-links .fa-instagram:hover { background: #E4405F; color: white; }
+        .social-links .fa-facebook-f:hover { background: #1877F2; color: white; }
+        .social-links .fa-tiktok:hover { background: #000; color: white; }
+
+        /* BANNER - LARGURA TOTAL, IMAGEM COMPLETA */
+        .banner {
+            width: 100%;
+            margin: 20px auto 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .banner:hover img {
+            transform: scale(1.02);
+            transition: transform 0.4s ease;
+        }
+
+        /* SEÇÃO DE VÍDEOS E PRODUTOS - CENTRALIZA TÍTULOS */
+        .videos-section,
+        .products {
+            margin: 50px 0;
+            text-align: center;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+            color: var(--azul);
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--azul), var(--vermelho));
+            border-radius: 4px;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+            text-align: left; /* corrige o alinhamento interno */
+        }
+        .video-card {
+            background: var(--branco);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+            border: 1px solid var(--borda);
+        }
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--azul);
+        }
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 100%;
+            height: 0;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+        .video-wrapper .tiktok-embed,
+        .video-wrapper .instagram-media {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100% !important;
+            height: 100% !important;
+            min-width: 0 !important;
+            max-width: none !important;
+            margin: 0 !important;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .video-card p {
+            padding: 15px;
+            font-weight: 600;
+            color: var(--azul);
+        }
+
+        /* PRODUTOS */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+            text-align: left;
+        }
+        .product-card {
+            background: var(--branco);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+            border: 1px solid var(--borda);
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--azul);
+        }
+        .product-image {
+            height: 220px;
+            overflow: hidden;
+            background: var(--cinza-claro);
+        }
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        .product-info {
+            padding: 18px 15px 20px;
+        }
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--azul);
+        }
+        .product-description {
+            font-size: 0.9rem;
+            color: var(--cinza-texto);
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            word-break: break-word;
+        }
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--vermelho);
+            margin-bottom: 15px;
+        }
+        .product-price small {
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: var(--cinza-texto);
+            text-decoration: line-through;
+            margin-left: 8px;
+        }
+        .product-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            flex: 1;
+            padding: 12px 5px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+        .btn-whatsapp {
+            background: var(--vermelho);
+            color: var(--branco);
+        }
+        .btn-whatsapp:hover {
+            background: var(--vermelho-escuro);
+            transform: scale(1.02);
+        }
+        .btn i {
+            font-size: 1rem;
+        }
+
+        /* RODAPÉ */
+        footer {
+            background: var(--azul);
+            color: #ddd;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        .footer-col h4 {
+            color: var(--branco);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+        .footer-col ul li a {
+            color: #ccc;
+            transition: 0.2s;
+        }
+        .footer-col ul li a:hover {
+            color: var(--branco);
+            padding-left: 5px;
+        }
+        .social-footer a {
+            display: inline-block;
+            margin-right: 15px;
+            font-size: 1.4rem;
+            color: #ccc;
+            transition: 0.2s;
+        }
+        .social-footer a:hover {
+            color: var(--branco);
+            transform: translateY(-3px);
+        }
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #2255aa;
+            padding-top: 20px;
+            margin-top: 40px;
+            color: #bbd4ff;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .logo {
+                font-size: 1.6rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                font-size: 1.8rem;
+                bottom: 20px;
+                right: 15px;
+            }
+            .product-actions {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
+        @media (max-width: 480px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WHATSAPP FLUTUANTE -->
+    <a href="https://wa.me/5511986641639?text=Olá!%20Vi%20o%20site%20da%20LP%20Import's%20e%20quero%20saber%20mais%20sobre%20os%20produtos." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Fale conosco pelo WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">LP Import's</a>
+            <div class="social-links">
+                <a href="https://www.instagram.com/pabloimportsof" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+                <a href="https://facebook.com/pablo.leonardo.3348/" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.tiktok.com/@pabloimportsof/" target="_blank" rel="noopener"><i class="fab fa-tiktok"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- BANNER PRINCIPAL (100% largura, imagem completa) -->
+        <section class="container">
+            <div class="banner">
+                <img src="./logolpi.jpeg" alt="Banner LP Import's - Produtos importados com qualidade">
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE VÍDEOS -->
+        <section class="container videos-section">
+            <h2 class="section-title">Últimos vídeos</h2>
+            <div class="video-grid">
+                <!-- TikTok real -->
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <blockquote class="tiktok-embed" 
+                                    cite="https://www.tiktok.com/@pabloimportsof/video/7597934571123920135" 
+                                    data-video-id="7597934571123920135">
+                            <section>
+                                <a target="_blank" title="@pabloimportsof" href="https://www.tiktok.com/@pabloimportsof?refer=embed">@pabloimportsof</a> 
+                                Estamos online clientes e amigos 🤝🫡 
+                                <a title="2026" target="_blank" href="https://www.tiktok.com/tag/2026?refer=embed">#2026</a> 
+                                <a title="emprendimiento" target="_blank" href="https://www.tiktok.com/tag/emprendimiento?refer=embed">#emprendimiento</a> 
+                                <a title="enprendedores" target="_blank" href="https://www.tiktok.com/tag/enprendedores?refer=embed">#enprendedores</a> 
+                                <a title="lojaderoupas" target="_blank" href="https://www.tiktok.com/tag/lojaderoupas?refer=embed">#lojaderoupas</a> 
+                                <a title="feemdeus" target="_blank" href="https://www.tiktok.com/tag/feemdeus?refer=embed">#feemdeus</a> 
+                                <a target="_blank" title="♬ som original - pabloimportsof" href="https://www.tiktok.com/music/som-original-7597934729606548232?refer=embed">♬ som original - pabloimportsof</a>
+                            </section>
+                        </blockquote>
+                    </div>
+                    <p>🤝 Estamos online, clientes e amigos! #empreendedorismo</p>
+                </div>
+
+                <!-- Instagram Reel -->
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <blockquote class="instagram-media" 
+                                    data-instgrm-captioned 
+                                    data-instgrm-permalink="https://www.instagram.com/reel/DWeKqKQEdYo/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" 
+                                    data-instgrm-version="14">
+                        </blockquote>
+                    </div>
+                    <p>🔥 Promoção relâmpago no Stories</p>
+                </div>
+
+                <!-- Player alternativo TikTok -->
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.tiktok.com/player/v1/7597934571123920135?autoplay=0" allowfullscreen></iframe>
+                    </div>
+                    <p>📦 Unboxing dos mais vendidos</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUTOS EM DESTAQUE -->
+        <section class="container products">
+            <h2 class="section-title">Produtos em destaque</h2>
+            <div class="product-grid">
+                <!-- Produto 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="./polo.jpeg" alt="Camisa Polo Tommy Hilfiger">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">CAMISA POLO</h3>
+                        <p class="product-description">Tommy Hilfiger - Original importada</p>
+                        <div class="product-price">R$ 450,00 <small>R$ 515,00</small></div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Comprar via WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="./camiseta.jpeg" alt="Camiseta Lacoste">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">CAMISETA LACOSTE</h3>
+                        <p class="product-description">Malha Egípcia - Tecido premium</p>
+                        <div class="product-price">R$ 180,00 <small>R$ 210,00</small></div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Comprar via WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="./perfume.jpeg" alt="Perfume Lady Million Rabanne">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">LADY MILLION RABANNE 80ml</h3>
+                        <p class="product-description">Perfume Original - Lancôme</p>
+                        <div class="product-price">R$ 650,00 <small>R$ 699,99</small></div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Comprar via WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="./chinelo.jpeg" alt="Chinelos Nike">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">CHINELOS NIKE</h3>
+                        <p class="product-description">Multi-modelos, conforto e estilo</p>
+                        <div class="product-price">R$ 450,00 <small>R$ 510,00</small></div>
+                        <div class="product-actions">
+                            <a href="#" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Comprar via WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>LP Import's</h4>
+                    <ul>
+                        <li><a href="#">Sobre nós</a></li>
+                        <li><a href="#">Política de privacidade</a></li>
+                        <li><a href="#">Trocas e devoluções</a></li>
+                        <li><a href="#">Perguntas frequentes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Atendimento</h4>
+                    <ul>
+                        <li><a href="https://wa.me/5511986641639" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp (11) 98664-1639</a></li>
+                        <li><a href="mailto:contato@lpimports.com">contato@lpimports.com</a></li>
+                        <li><a href="#">Central de ajuda</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Siga nas redes</h4>
+                    <div class="social-footer">
+                        <a href="https://www.instagram.com/pabloimportsof" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://facebook.com/pablo.leonardo.3348/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.tiktok.com/@pabloimportsof/" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2018 LP Import's. Todos os direitos reservados. | Site desenvolvido para atender melhor nossos clientes.
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script async src="https://www.tiktok.com/embed.js"></script>
+    <script async src="//www.instagram.com/embed.js"></script>
+    <script>
+        (function() {
+            const produtos = document.querySelectorAll('.product-card');
+            const numero = "5511986641639";
+            produtos.forEach(card => {
+                const btnWhats = card.querySelector('.btn-whatsapp');
+                if (btnWhats) {
+                    const titulo = card.querySelector('.product-title')?.innerText || 'Produto';
+                    const precoElem = card.querySelector('.product-price');
+                    let preco = '';
+                    if (precoElem) {
+                        preco = precoElem.childNodes[0]?.textContent.trim() || '';
+                    }
+                    const mensagem = `Olá! Tenho interesse no produto da LP Import's:\n\n*${titulo}*\nPreço: ${preco}\n\nPoderia me enviar mais informações?`;
+                    btnWhats.href = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
